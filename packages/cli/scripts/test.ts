@@ -13,7 +13,7 @@ const nutmegPath = path.resolve(cliDir, 'bin', 'nutmeg');
 const sources = `--cli-source file:${cliTgz} --seed-source file:${seedDir}`;
 const attributes = 'first:number second:string third:boolean';
 const installCmd = `${nutmegPath} new ci-test ${attributes} ${sources}`;
-const testDir = path.resolve(shell.tempdir(), 'nutmeg');
+const testDir = path.resolve(shell.tempdir(), 'nutmeg', 'cli');
 
 setupForTests();
 
@@ -26,7 +26,7 @@ removeTestFiles();
 
 function setupForTests() {
   removeTestFiles();
-  shell.mkdir(testDir);
+  shell.mkdir('-p', testDir);
   shell.cd(cliDir);
   shell.exec('npm pack .', { silent: true });
 }
