@@ -15,8 +15,7 @@ interface Pkg {
 }
 
 function tsconfigPath(workingDir: string): string {
-  const modernPath = path.resolve(workingDir, 'tsconfig.production.json');
-  return fs.existsSync(modernPath) ? modernPath : path.resolve(workingDir, 'tsconfig.json')
+  return path.resolve(workingDir, 'tsconfig.production.json');
 }
 
 function notifyOfUpdate() {
